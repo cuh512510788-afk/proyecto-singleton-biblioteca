@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 760" width="1180" height="760">
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+    </style>
+    <marker id="depArrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.8"/>
+    </marker>
+    <marker id="implArrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <polygon points="1,1 13,7 1,13" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    </marker>
+    <marker id="assocArrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="760" fill="#f8fafc" rx="12"/>
+  <text x="590" y="38" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Diagrama de Clases — Roles del Patrón Singleton (Coordinador de Circulación)</text>
+
+  <!-- INTERFAZ: ServicioCirculacion -->
+  <g transform="translate(55, 65)">
+    <rect width="465" height="165" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <rect width="465" height="44" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+    <text x="232" y="17" text-anchor="middle" font-size="11" font-style="italic" fill="#115e59">«interface»  «Contrato de Servicio»</text>
+    <text x="232" y="35" text-anchor="middle" font-size="15" font-weight="bold" fill="#042f2e">ServicioCirculacion</text>
+    <line x1="0" y1="44" x2="465" y2="44" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="14" y="68" font-size="11.5" fill="#1e293b">+ registrarPrestamo(matricula, libro, canal): String</text>
+    <text x="14" y="90" font-size="11.5" fill="#1e293b">+ actualizarPoliticas(maxLibros, multaDiaria): void</text>
+    <text x="14" y="112" font-size="11.5" fill="#1e293b">+ obtenerMaximoLibrosPorLector(): int  |  + obtenerMultaDiariaMxn(): double</text>
+    <text x="14" y="134" font-size="11.5" fill="#1e293b">+ obtenerTotalPrestamosRegistrados(): int  |  + obtenerHistorialPrestamos()</text>
+  </g>
+
+  <!-- CLASE SINGLETON: CoordinadorCentralCirculacion -->
+  <g transform="translate(600, 65)">
+    <rect width="535" height="255" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.4"/>
+    <rect width="535" height="48" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4"/>
+    <text x="267" y="19" text-anchor="middle" font-size="11" font-style="italic" fill="#1e40af">«Singleton — Instancia Única Thread-Safe»</text>
+    <text x="267" y="38" text-anchor="middle" font-size="15" font-weight="bold" fill="#172554">CoordinadorCentralCirculacion</text>
+    <line x1="0" y1="48" x2="535" y2="48" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="14" y="70" font-size="11.5" fill="#334155">- consecutivoFolio: AtomicInteger</text>
+    <text x="14" y="90" font-size="11.5" fill="#334155">- prestamosPorLector: ConcurrentHashMap&lt;String, List&lt;String&gt;&gt;</text>
+    <text x="14" y="110" font-size="11.5" fill="#334155">- maximoLibrosPorLector: volatile int  |  - multaDiariaMxn: volatile double</text>
+    <line x1="0" y1="122" x2="535" y2="122" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="14" y="144" font-size="11.5" font-weight="bold" fill="#dc2626">- CoordinadorCentralCirculacion()  // Constructor privado</text>
+    <text x="14" y="168" font-size="12" font-weight="bold" text-decoration="underline" fill="#1d4ed8">+ obtenerInstancia(): CoordinadorCentralCirculacion</text>
+    <text x="14" y="192" font-size="11.5" fill="#1e293b">+ registrarPrestamo(...): String  [synchronized]</text>
+    <text x="14" y="214" font-size="11.5" fill="#1e293b">+ actualizarPoliticas(...): void  [synchronized]</text>
+    <text x="14" y="236" font-size="10.5" fill="#64748b">// Auto-referencia única vía ContenedorInstancia.INSTANCIA</text>
+  </g>
+
+  <!-- HOLDER INTERNO: ContenedorInstancia -->
+  <g transform="translate(650, 365)">
+    <rect width="450" height="86" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="5,3"/>
+    <text x="225" y="20" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1e40af">«private static inner class — Initialization-on-Demand Holder»</text>
+    <text x="225" y="38" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#172554">ContenedorInstancia</text>
+    <line x1="0" y1="46" x2="450" y2="46" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="14" y="68" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f766e">- INSTANCIA: CoordinadorCentralCirculacion</text>
+  </g>
+
+  <!-- MÓDULOS CONSUMIDORES (CLIENTES) -->
+  <g transform="translate(55, 315)">
+    <rect width="235" height="125" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect width="235" height="42" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="117" y="16" text-anchor="middle" font-size="10.5" font-style="italic" fill="#5b21b6">«Cliente 1»</text>
+    <text x="117" y="34" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e1b4b">ModuloMostradorPrestamos</text>
+    <line x1="0" y1="42" x2="235" y2="42" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="12" y="66" font-size="11" fill="#1e293b">+ prestarEnMostrador(...)</text>
+    <text x="12" y="88" font-size="11" fill="#1e293b">+ ajustarTarifaAdministrativa()</text>
+  </g>
+
+  <g transform="translate(315, 315)">
+    <rect width="225" height="125" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect width="225" height="42" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="112" y="16" text-anchor="middle" font-size="10.5" font-style="italic" fill="#5b21b6">«Cliente 2»</text>
+    <text x="112" y="34" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e1b4b">ModuloPortalDigital</text>
+    <line x1="0" y1="42" x2="225" y2="42" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="12" y="66" font-size="11" fill="#1e293b">+ prestarEnLinea(...)</text>
+    <text x="12" y="88" font-size="11" fill="#1e293b">+ obtenerIdHashInstancia()</text>
+  </g>
+
+  <g transform="translate(55, 495)">
+    <rect width="235" height="120" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect width="235" height="42" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="117" y="16" text-anchor="middle" font-size="10.5" font-style="italic" fill="#5b21b6">«Cliente 3»</text>
+    <text x="117" y="34" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e1b4b">ModuloAuditoriaBiblioteca</text>
+    <line x1="0" y1="42" x2="235" y2="42" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="12" y="66" font-size="11" fill="#1e293b">+ imprimirReporteConsolidado()</text>
+  </g>
+
+  <g transform="translate(315, 495)">
+    <rect width="225" height="120" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+    <rect width="225" height="42" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+    <text x="112" y="16" text-anchor="middle" font-size="10.5" font-style="italic" fill="#92400e">«Ejecutor / Concurrencia»</text>
+    <text x="112" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#451a03">Main</text>
+    <line x1="0" y1="42" x2="225" y2="42" stroke="#b45309" stroke-width="1.2"/>
+    <text x="12" y="66" font-size="11" fill="#1e293b">+ main(args: String[]): void</text>
+    <text x="12" y="88" font-size="10.5" fill="#64748b">// Prueba identidad y 6 hilos</text>
+  </g>
+
+  <!-- RELACIONES -->
+  <!-- Coordinador implements ServicioCirculacion -->
+  <line x1="600" y1="145" x2="524" y2="145" stroke="#0f766e" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#implArrow)"/>
+  <text x="562" y="135" text-anchor="middle" font-size="10.5" fill="#0f766e">«implements»</text>
+
+  <!-- Holder -> Singleton -->
+  <line x1="875" y1="365" x2="875" y2="324" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#assocArrow)"/>
+  <text x="935" y="348" font-size="10.5" font-weight="bold" fill="#1d4ed8">instancia única (1)</text>
+
+  <!-- Módulos -> ServicioCirculacion -->
+  <line x1="172" y1="315" x2="172" y2="234" stroke="#334155" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#depArrow)"/>
+  <line x1="427" y1="315" x2="427" y2="234" stroke="#334155" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#depArrow)"/>
+  <path d="M 172 495 L 172 465 L 302 465 L 302 234" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#depArrow)"/>
+
+  <!-- Main -> CoordinadorCentralCirculacion.obtenerInstancia() -->
+  <path d="M 540 555 L 770 555 L 770 324" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#depArrow)"/>
+  <text x="655" y="545" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">obtenerInstancia() [6 hilos]</text>
+</svg>
